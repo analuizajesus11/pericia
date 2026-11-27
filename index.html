@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escape do Laboratório</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <small>PROJETO 2D • PIXEL ART • JAVASCRIPT <span id="turboBadge" class="badge hidden">MODO TURBO</span></small>
+        <h1 id="gameTitle" title="Escape do Laboratório">Escape do Laboratório</h1>
+      </div>
+      <div class="header-actions">
+        <button id="rankingBtn" type="button">Ranking</button>
+        <button id="muteBtn" type="button" title="Ativar/Desativar som">Som: ON</button>
+        <button id="pauseBtn" type="button">Pausar</button>
+        <button id="restartBtn" type="button">Reiniciar</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Status do jogador">
+      <div><span>FASE</span><strong id="phase">1/6</strong></div>
+      <div><span>SETOR</span><strong id="name">Setor de Acesso</strong></div>
+      <div class="hud-lives">
+        <canvas id="portrait" width="40" height="40" aria-label="Retrato do personagem"></canvas>
+        <div><span>VIDAS</span><strong id="lives">♥ ♥ ♥</strong></div>
+      </div>
+      <div><span>CARTÕES</span><strong id="cards">0/3</strong></div>
+      <div><span>TEMPO</span><strong id="extra">00:00</strong></div>
+    </section>
+
+    <section class="objective">
+      <span>OBJETIVO</span>
+      <strong id="objective">Colete os cartões de acesso e alcance a saída.</strong>
+      <small id="status"></small>
+    </section>
+
+    <div class="gameWrap">
+      <canvas id="game" width="960" height="540"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="card">
+          <small id="okicker">COMPLEXO BIOTECNOLÓGICO ÔMEGA</small>
+          <h2 id="otitle">Escape do Laboratório</h2>
+          <p id="otext">
+            Um vazamento neural colocou o laboratório em bloqueio total.
+            Atravesse os 6 setores, colete os cartões de acesso, ative os terminais
+            e desvie dos robôs de segurança para escapar.
+          </p>
+
+          <div id="olegend" class="legend">
+            <span><b>WASD / Setas</b> Mover</span>
+            <span><b>P / Esc</b> Pausar</span>
+            <span><b>R</b> Reiniciar</span>
+          </div>
+
+          <div id="saveScoreBox" class="save-score hidden">
+            <input id="playerNameInput" type="text" maxlength="16" placeholder="Seu nome para o ranking">
+            <button id="saveScoreBtn" type="button">Salvar</button>
+          </div>
+
+          <div id="rankingBox" class="ranking-box hidden"></div>
+
+          <div class="card-actions">
+            <button id="obtn" type="button">Iniciar</button>
+            <button id="obtn2" type="button" class="secondary hidden">Reiniciar Jogo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="touch-controls" aria-label="Controles na tela">
+      <div class="dpad">
+        <button type="button" class="dpad-btn up" data-key="ArrowUp">▲</button>
+        <button type="button" class="dpad-btn left" data-key="ArrowLeft">◀</button>
+        <button type="button" class="dpad-btn down" data-key="ArrowDown">▼</button>
+        <button type="button" class="dpad-btn right" data-key="ArrowRight">▶</button>
+      </div>
+      <div class="touch-hint">Toque para mover</div>
+    </div>
+
+    <footer>WASD ou setas para mover • P ou Esc pausa • R reinicia</footer>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/ranking.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
